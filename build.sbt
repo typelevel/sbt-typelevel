@@ -292,7 +292,9 @@ lazy val unidoc = project
   .enablePlugins(TypelevelUnidocPlugin)
   .settings(
     name := "sbt-typelevel-docs",
-    sbt2Settings
+    scalaVersion := "2.12.21",
+    // TODO: Zainab - The doc task fails on Scala 3
+    crossScalaVersions := Seq("2.12.21")
   )
 
 lazy val docs = project
