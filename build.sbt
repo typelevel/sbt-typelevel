@@ -77,6 +77,16 @@ ThisBuild / githubWorkflowAddedJobs ++= Seq(
   )
 )
 
+// TODO: Zainab - Hack to skip scaladoc generation for Scala 3, as this fails.
+ThisBuild / githubWorkflowBuild ~= {
+  _.map(step =>
+    if (step.name.exists(_ == "Generate API documentation")) {
+      val existingCond = step.cond.fold("")(_ + " &&")
+      val scala2Cond = s"$existingCond matrix.scala == '2.12'"
+      step.withCond(Some(scala2Cond))
+    } else step)
+}
+
 ThisBuild / mergifyStewardConfig ~= {
   _.map(_.withMergeMinors(true).withAuthor("typelevel-steward[bot]"))
 }
@@ -294,10 +304,7 @@ lazy val unidoc = project
   .in(file("unidoc"))
   .enablePlugins(TypelevelUnidocPlugin)
   .settings(
-    name := "sbt-typelevel-docs",
-    scalaVersion := "2.12.21",
-    // TODO: Zainab - The doc task fails on Scala 3
-    crossScalaVersions := Seq("2.12.21")
+    name := "sbt-typelevel-docs"
   )
 
 lazy val docs = project
