@@ -106,6 +106,18 @@ object TypelevelSitePlugin extends AutoPlugin {
   )
 
   override def projectSettings = Seq(
+    // Override mdoc to set runMain to fgRunMain, as suggested in
+    // https://github.com/sbt/sbt/issues/10152
+    mdoc := Def.inputTaskDyn {
+      val parsed = sbt.complete.DefaultParsers.spaceDelimited("<arg>").parsed
+      val args = Iterator(
+        mdocExtraArguments.value,
+        parsed
+      ).flatten.mkString(" ")
+      Def.taskDyn {
+        (Compile / fgRunMain).toTask(s" mdoc.SbtMain $args")
+      }
+    }.evaluated,
     tlSite := Def
       .sequential(
         mdoc.toTask(""),
