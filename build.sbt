@@ -22,6 +22,8 @@ ThisBuild / githubWorkflowJavaVersions ++= Seq(
 
 val macOS = "macos-latest"
 
+ThisBuild / githubWorkflowUseSbtThinClient := true
+
 // The old plugin repo is required for mima compatibility checks
 ThisBuild / resolvers += Resolver.sbtPluginRepo("releases")
 
