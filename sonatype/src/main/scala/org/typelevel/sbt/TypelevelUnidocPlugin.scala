@@ -19,6 +19,7 @@ package org.typelevel.sbt
 import com.typesafe.tools.mima.plugin.MimaPlugin.autoImport._
 import sbt._
 import sbtunidoc.ScalaUnidocPlugin
+import sbtunidoc.BaseUnidocPlugin
 
 import Keys._
 
@@ -29,6 +30,7 @@ object TypelevelUnidocPlugin extends AutoPlugin {
   override def trigger = noTrigger
 
   import ScalaUnidocPlugin.autoImport._
+  import BaseUnidocPlugin.autoImport._
   import TypelevelSonatypePlugin.hostedApiUrl
 
   override def projectSettings = Seq(
@@ -38,6 +40,7 @@ object TypelevelUnidocPlugin extends AutoPlugin {
     mimaPreviousArtifacts := Set.empty,
     // tell the site plugin about us, without forcing the dependency!
     ThisBuild / SettingKey[Option[ModuleID]]("tlSiteApiModule") := Some(projectID.value),
+    (ScalaUnidoc / unidoc / unidocProjectFilter) := Def.uncached(inAnyProject -- inProjects(LocalRootProject)),
     semanticdbEnabled := false
   )
 
