@@ -107,6 +107,7 @@ Using this plugin the following 2 settings have new default values:
 `TypelevelSitePlugin`: Sets up an [mdoc](https://scalameta.org/mdoc/)/[Laika](https://typelevel.org/Laika/)-generated website, automatically published to GitHub pages in CI.
 
 - `tlSiteHelium` (setting): The Helium theme configuration and extensions.
+- `tlSiteFavicons` (setting): The favicons of the generated site (default: the Typelevel favicons for Typelevel projects, otherwise none).
 - `tlSiteIsTypelevelProject` (setting): Indicates whether the generated site should be pre-populated with UI elements specific to Typelevel Organization or Affiliate projects (default: None).
 - `tlSiteApiUrl` (setting): URL to the API docs (default: `None`).
 - `tlSiteApiModule` (setting): The module that publishes API docs (default: `None`).

@@ -82,6 +82,25 @@ Finally, Typelevel projects can also opt out of these additional defaults:
 tlSiteIsTypelevelProject := None
 ```
 
+To use your own favicons instead of the Typelevel ones, set `tlSiteFavicons`:
+
+```scala
+import laika.ast.Path.Root
+import laika.helium.config.Favicon
+
+tlSiteFavicons := Seq(
+  Favicon.internal(Root / "favicon.svg"),
+  Favicon.internal(Root / "favicon-32.png", "32x32")
+)
+```
+
+Set it to `Nil` to have no favicons at all. The setting is applied by the default `tlSiteHelium`,
+so it has no effect if you replace `tlSiteHelium` with a value that does not build on it.
+
+If you already add your own favicons by appending them with `.site.favIcons(...)`,
+the Typelevel favicons are emitted before yours and browsers may pick them instead.
+Either move your favicons into `tlSiteFavicons`, or add `tlSiteFavicons := Nil` next to your existing configuration.
+
 
 ### Customization
 

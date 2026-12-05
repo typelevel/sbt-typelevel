@@ -53,7 +53,8 @@ object TypelevelSiteSettings {
     IconLink.external("https://fosstodon.org/@typelevel", HeliumIcon.mastodon)
 
   val favIcons: Seq[Favicon] = Seq(
-    Favicon.external("https://typelevel.org/img/favicon.png", "32x32", "image/png")
+    Favicon.external("https://typelevel.org/img/favicon.ico", "32x32", "image/x-icon"),
+    Favicon.external("https://typelevel.org/img/favicon.svg", "image/svg+xml")
   )
 
   private object colors {
@@ -84,7 +85,7 @@ object TypelevelSiteSettings {
     )
   }
 
-  val defaults: Initialize[Helium] = setting {
+  private[sbt] val defaultsWithoutFavIcons: Initialize[Helium] = setting {
     GenericSiteSettings
       .defaults
       .value
@@ -95,8 +96,6 @@ object TypelevelSiteSettings {
       .site
       .darkMode
       .disabled
-      .site
-      .favIcons(favIcons: _*)
       .site
       .footer(defaultFooter.value: _*)
       .site
@@ -128,6 +127,10 @@ object TypelevelSiteSettings {
         base = colors.syntaxBase,
         wheel = colors.syntaxWheel
       )
+  }
+
+  val defaults: Initialize[Helium] = setting {
+    defaultsWithoutFavIcons.value.site.favIcons(favIcons: _*)
   }
 
   @deprecated("color properties will be removed from public API", "0.7.0") val slateBlue =
