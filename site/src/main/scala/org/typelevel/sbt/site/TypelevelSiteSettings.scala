@@ -53,7 +53,8 @@ object TypelevelSiteSettings {
     IconLink.external("https://fosstodon.org/@typelevel", HeliumIcon.mastodon)
 
   val favIcons: Seq[Favicon] = Seq(
-    Favicon.external("https://typelevel.org/img/favicon.png", "32x32", "image/png")
+    Favicon.external("https://typelevel.org/img/favicon.ico", "32x32", "image/x-icon"),
+    Favicon.external("https://typelevel.org/img/favicon.svg", "image/svg+xml")
   )
 
   private object colors {
