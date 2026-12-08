@@ -1,0 +1,11 @@
+# This project starts with no workflows or headers
+-> githubWorkflowCheck
+-> headerCheck
+-> scalafmtCheck
+# Generate workflows, headers and reformat
+> prePR
+> githubWorkflowCheck
+> headerCheck
+> scalafmtCheck
+
+> compile
