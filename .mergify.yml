@@ -12,17 +12,17 @@ pull_request_rules:
   - or:
     - body~=labels:.*early-semver-patch
     - body~=labels:.*early-semver-minor
-  - status-success=Test (ubuntu-22.04, 2.12, temurin@8, sbt-typelevelJVM)
-  - status-success=Test (ubuntu-22.04, 2.12, temurin@11, sbt-typelevelJVM)
-  - status-success=Test (ubuntu-22.04, 2.12, temurin@17, sbt-typelevelJVM)
-  - status-success=Test (ubuntu-22.04, 2.12, graal_22.3.2@11, sbt-typelevelJVM)
-  - status-success=Test (ubuntu-22.04, 2.12, graalvm@21, sbt-typelevelJVM)
-  - status-success=Test (ubuntu-22.04, 2.12, corretto@17, sbt-typelevelJVM)
-  - status-success=Test (ubuntu-22.04, 2.12, semeru@17, sbt-typelevelJVM)
-  - status-success=Test (macos-latest, 2.12, temurin@17, sbt-typelevelJVM)
-  - status-success=Test (windows-2022, 2.12, temurin@8, sbt-typelevelJVM)
-  - status-success=Validate Steward Config (ubuntu-22.04, temurin@17)
-  - status-success=Generate Site (ubuntu-22.04, temurin@11)
+  - check-success=Test (ubuntu-22.04, 2.12, temurin@8, sbt-typelevelJVM)
+  - check-success=Test (ubuntu-22.04, 2.12, temurin@11, sbt-typelevelJVM)
+  - check-success=Test (ubuntu-22.04, 2.12, temurin@17, sbt-typelevelJVM)
+  - check-success=Test (ubuntu-22.04, 2.12, graal_22.3.2@11, sbt-typelevelJVM)
+  - check-success=Test (ubuntu-22.04, 2.12, graalvm@21, sbt-typelevelJVM)
+  - check-success=Test (ubuntu-22.04, 2.12, corretto@17, sbt-typelevelJVM)
+  - check-success=Test (ubuntu-22.04, 2.12, semeru@17, sbt-typelevelJVM)
+  - check-success=Test (macos-latest, 2.12, temurin@17, sbt-typelevelJVM)
+  - check-success=Test (windows-2022, 2.12, temurin@8, sbt-typelevelJVM)
+  - check-success=Validate Steward Config (ubuntu-22.04, temurin@17)
+  - check-success=Generate Site (ubuntu-22.04, temurin@11)
   - '#approved-reviews-by>=1'
   actions:
     merge: {}
