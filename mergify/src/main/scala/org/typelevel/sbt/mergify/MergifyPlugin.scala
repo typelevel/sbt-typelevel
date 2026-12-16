@@ -146,7 +146,7 @@ object MergifyPlugin extends AutoPlugin {
             job.matrixExcs
           )
           .map { cell =>
-            MergifyCondition.Custom(s"status-success=${job.name} (${cell.mkString(", ")})")
+            MergifyCondition.Custom(s"check-success=${job.name} (${cell.mkString(", ")})")
           }
       case _ => Nil
     }
