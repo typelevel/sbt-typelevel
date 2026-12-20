@@ -243,6 +243,7 @@ jobs:
         with:
           name: target-${{ matrix.os }}-${{ matrix.java }}-${{ matrix.scala }}-${{ matrix.project }}
           path: targets.tar
+          retention-days: 1
 
   publish:
     name: Publish Artifacts
