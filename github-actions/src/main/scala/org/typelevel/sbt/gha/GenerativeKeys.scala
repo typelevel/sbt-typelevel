@@ -41,6 +41,8 @@ trait GenerativeKeys {
   lazy val githubWorkflowIncludeClean =
     settingKey[Boolean](
       "Whether to include the clean.yml workflow, which deletes all repository artifacts on push (default: false)")
+  lazy val githubWorkflowArtifactRetentionDays =
+    settingKey[Int]("The number of days to retain generated build artifacts (default: 1)")
   lazy val githubWorkflowConcurrency = settingKey[Option[Concurrency]](
     s"Use concurrency to ensure that only a single workflow within the same concurrency group will run at a time. (default: '$${{ github.workflow }} @ $${{ github.ref }}')")
 

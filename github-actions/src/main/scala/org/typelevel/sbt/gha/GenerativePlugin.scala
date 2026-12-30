@@ -654,6 +654,7 @@ ${indent(jobs.map(compileJob(_, sbt)).mkString("\n\n"), 1)}
   val settingDefaults = Seq(
     githubWorkflowSbtCommand := "sbt",
     githubWorkflowIncludeClean := false,
+    githubWorkflowArtifactRetentionDays := 1,
     // This is currently set to false because of https://github.com/sbt/sbt/issues/6468. When a new SBT version is
     // released that fixes this issue then check for that SBT version (or higher) and set to true.
     githubWorkflowUseSbtThinClient := false,
@@ -730,6 +731,7 @@ ${indent(jobs.map(compileJob(_, sbt)).mkString("\n\n"), 1)}
     githubWorkflowPREventTypes := PREventType.Defaults,
     githubWorkflowArtifactDownloadExtraKeys := Set.empty,
     githubWorkflowGeneratedUploadSteps := {
+      val retentionDays = githubWorkflowArtifactRetentionDays.value
       val generate =
         githubWorkflowArtifactUpload.value &&
           githubWorkflowPublishTargetBranches.value.nonEmpty
@@ -760,7 +762,7 @@ ${indent(jobs.map(compileJob(_, sbt)).mkString("\n\n"), 1)}
           params = Map(
             "name" -> s"target-$artifactId",
             "path" -> "targets.tar",
-            "retention-days" -> "1"),
+            "retention-days" -> retentionDays.toString),
           cond = Some(publicationCond.value)
         )
 
