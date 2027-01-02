@@ -17,6 +17,7 @@
 package org.typelevel.sbt
 
 import laika.helium.Helium
+import laika.helium.config.Favicon
 import laika.sbt.LaikaPlugin
 import laika.sbt.LaikaPlugin.autoImport._
 import laika.sbt.Tasks
@@ -37,6 +38,8 @@ object TypelevelSitePlugin extends AutoPlugin {
   object autoImport {
 
     lazy val tlSiteHelium = settingKey[Helium]("The Helium theme configuration and extensions")
+    lazy val tlSiteFavicons = settingKey[Seq[Favicon]](
+      "The favicons of the generated site (default: the Typelevel favicons for Typelevel projects, otherwise none)")
     lazy val tlSiteIsTypelevelProject =
       settingKey[Option[TypelevelProject]](
         "Indicates whether the generated site should be pre-populated with UI elements specific to Typelevel Organization or Affiliate projects (default: None)")
@@ -129,6 +132,10 @@ object TypelevelSitePlugin extends AutoPlugin {
         Some(TypelevelProject.Organization)
       else
         None
+    },
+    tlSiteFavicons := {
+      if (tlSiteIsTypelevelProject.value.isDefined) TypelevelSiteSettings.favIcons
+      else Nil
     },
     tlSiteHelium := {
       if (tlSiteIsTypelevelProject.value.isDefined) TypelevelSiteSettings.defaults.value
