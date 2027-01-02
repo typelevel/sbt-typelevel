@@ -138,11 +138,8 @@ object TypelevelSitePlugin extends AutoPlugin {
       else Nil
     },
     tlSiteHelium := {
-      val helium =
-        if (tlSiteIsTypelevelProject.value.isDefined)
-          TypelevelSiteSettings.defaultsWithoutFavIcons.value
-        else GenericSiteSettings.defaults.value
-      helium.site.favIcons(tlSiteFavicons.value: _*)
+      if (tlSiteIsTypelevelProject.value.isDefined) TypelevelSiteSettings.defaults.value
+      else GenericSiteSettings.defaults.value
     },
     tlSiteApiUrl := {
       val javadocioUrl = for {

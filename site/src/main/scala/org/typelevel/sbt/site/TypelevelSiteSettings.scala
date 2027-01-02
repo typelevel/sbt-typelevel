@@ -85,7 +85,7 @@ object TypelevelSiteSettings {
     )
   }
 
-  private[sbt] val defaultsWithoutFavIcons: Initialize[Helium] = setting {
+  val defaults: Initialize[Helium] = setting {
     GenericSiteSettings
       .defaults
       .value
@@ -127,10 +127,6 @@ object TypelevelSiteSettings {
         base = colors.syntaxBase,
         wheel = colors.syntaxWheel
       )
-  }
-
-  val defaults: Initialize[Helium] = setting {
-    defaultsWithoutFavIcons.value.site.favIcons(favIcons: _*)
   }
 
   @deprecated("color properties will be removed from public API", "0.7.0") val slateBlue =

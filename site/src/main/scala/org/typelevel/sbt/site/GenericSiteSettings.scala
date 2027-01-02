@@ -32,6 +32,7 @@ import laika.theme.ThemeProvider
 import org.typelevel.sbt.TypelevelGitHubPlugin.gitHubUserRepo
 import org.typelevel.sbt.TypelevelKernelPlugin.autoImport.tlIsScala3
 import org.typelevel.sbt.TypelevelSitePlugin.autoImport.tlSiteApiUrl
+import org.typelevel.sbt.TypelevelSitePlugin.autoImport.tlSiteFavicons
 import sbt.Def._
 import sbt.Keys.developers
 import sbt.Keys.scmInfo
@@ -79,6 +80,8 @@ object GenericSiteSettings {
         language = Some("en"),
         version = Some(version.value)
       )
+      .site
+      .favIcons(tlSiteFavicons.value: _*)
       .site
       .topNavigationBar(
         navLinks = apiLink.value.toList ++ githubLink.value.toList

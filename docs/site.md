@@ -94,8 +94,8 @@ tlSiteFavicons := Seq(
 )
 ```
 
-Set it to `Nil` to have no favicons at all. The setting is applied by the default `tlSiteHelium`,
-so it has no effect if you replace `tlSiteHelium` with a value that does not build on it.
+Set it to `Nil` to have no favicons at all. The setting is applied by `TypelevelSiteSettings.defaults` and `GenericSiteSettings.defaults`,
+so it has no effect if you replace `tlSiteHelium` with a value that does not build on either of them.
 
 If you already add your own favicons by appending them with `.site.favIcons(...)`,
 the Typelevel favicons are emitted before yours and browsers may pick them instead.
